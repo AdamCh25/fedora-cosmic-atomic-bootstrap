@@ -24,3 +24,13 @@ toolbox enter dev-homelab -- bash -c "
 "
 
 echo "✅ toolbox run btop | toolbox run fastfetch"
+
+echo "🔄 Syncthing toolbox"
+toolbox create dev-homelab 2>/dev/null || true
+toolbox enter dev-homelab -- bash -c "
+  sudo dnf install -y syncthing
+  mkdir -p /var/home/Adam/Sync/.stfolder
+  echo '.DS_Store' > /var/home/Adam/Sync/.stignore
+  systemctl --user enable --now syncthing
+"
+echo "✅ Syncthing: localhost:8384"
