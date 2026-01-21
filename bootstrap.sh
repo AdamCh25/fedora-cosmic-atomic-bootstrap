@@ -3,18 +3,15 @@
 
 echo "🚀 Mac mini 2013/2018 Setup"
 
-# 1. T2/SWAY REBASE (zamiast COSMIC/GNOME)
+# 1. T2/COSMIC REBASE
 if lspci | grep -qi apple.*t2; then
-  echo "✅ T2 Mac 2018 → t2-atomic-sway..."
-  # Krok 1: unsigned interim (jak w instrukcji)
-  rpm-ostree rebase ostree-unverified-registry:ghcr.io/lauretano/t2-atomic-sway:latest
-  # Krok 2: signed final (po restarcie, ale tu upraszczamy)
-  echo "Po restarcie: rpm-ostree rebase ostree-image-signed:docker://ghcr.io/lauretano/t2-atomic-sway:latest"
+echo "T2 Mac 2018..."
+rpm-ostree rebase ghcr.io/lauretano/t2-atomic-gnome:latest && systemctl reboot
 else
-  echo "✅ Mac mini 2013/PC → Sway Atomic..."
-  rpm-ostree rebase fedora:fedora/43/x86_64/sway
+echo "Mac mini 2013/PC..."
+rpm-ostree rebase quay.io/fedora-ostree-desktops/cosmic-atomic:43 && systemctl reboot
 fi
-systemctl reboot
+
 
 # 2. FLATPAK GUI (po rebase)
 flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
